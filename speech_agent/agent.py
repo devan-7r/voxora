@@ -13,7 +13,12 @@ def get_whisper_model() -> WhisperModel:
     global _WHISPER_MODEL
     with _WHISPER_LOCK:
         if _WHISPER_MODEL is None:
-            _WHISPER_MODEL = WhisperModel("tiny", device="cpu", compute_type="int8")
+            _WHISPER_MODEL = WhisperModel(
+                "tiny",
+                device="cpu",
+                compute_type="int8",
+                cpu_threads=2,
+            )
         return _WHISPER_MODEL
 
 

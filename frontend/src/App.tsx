@@ -207,7 +207,7 @@ export default function App() {
 
       window.setTimeout(() => {
         setAnalysisPhase("complete");
-      }, 1100);
+      }, 450);
     } catch (err) {
       const rawMsg = err instanceof Error ? err.message : "";
       const isNetworkFail =

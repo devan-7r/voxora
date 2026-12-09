@@ -31,13 +31,13 @@ def analyze_pitch(audio_path: str) -> dict:
             fmax=400,
             sr=sr,
             frame_length=2048,
-            hop_length=256
+            hop_length=512
         )
 
         rms = librosa.feature.rms(
             y=audio,
             frame_length=2048,
-            hop_length=256
+            hop_length=512
         )[0]
 
         # Match frame counts

@@ -1,10 +1,25 @@
+import { useEffect, useRef, useState } from "react";
 import { Mic } from "lucide-react";
+import processingAnimationUrl from "../assets/processing-animation.mp4";
 
 interface MicrophoneAnalysisStageProps {
   phase: "analyzing" | "revealing" | "complete";
 }
 
 export function MicrophoneAnalysisStage({ phase }: MicrophoneAnalysisStageProps) {
+  const [videoFailed, setVideoFailed] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || videoFailed) return;
+    if (phase === "analyzing" || phase === "revealing") {
+      void el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [phase, videoFailed]);
+
   const stageClass =
     phase === "analyzing"
       ? "analyzing"
@@ -23,9 +38,24 @@ export function MicrophoneAnalysisStage({ phase }: MicrophoneAnalysisStageProps)
           </>
         )}
         <div className="mike-glass-circle">
-          <div className="mike-red-core">
-            <Mic size={26} strokeWidth={2.2} />
-          </div>
+          {!videoFailed ? (
+            <video
+              ref={videoRef}
+              className="mike-anim-video"
+              src={processingAnimationUrl}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              onError={() => setVideoFailed(true)}
+              aria-hidden="true"
+            />
+          ) : (
+            <div className="mike-red-core">
+              <Mic size={26} strokeWidth={2.2} />
+            </div>
+          )}
         </div>
       </div>
 

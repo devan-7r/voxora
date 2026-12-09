@@ -69,24 +69,34 @@ _STARTUP_STATE: dict[str, Any] = {
 }
 
 
-def _warmup_dsp() -> None:
+def _warmup_dsp() -> bool:
     import librosa
     import numpy as np
+    import parselmouth
 
     silence = np.zeros(4096, dtype=np.float32)
-    librosa.yin(silence, fmin=65, fmax=400, sr=16000, frame_length=2048, hop_length=256)
-    librosa.feature.rms(y=silence, frame_length=1024, hop_length=256)
+    librosa.yin(silence, fmin=65, fmax=400, sr=16000, frame_length=2048, hop_length=512)
+    librosa.feature.rms(y=silence, frame_length=2048, hop_length=512)
     librosa.feature.melspectrogram(y=silence, sr=16000, n_fft=1024, hop_length=256, n_mels=64)
+    parselmouth.Sound(silence, sampling_frequency=16000).to_harmonicity_cc()
+    return True
 
 
 async def _background_warmup() -> None:
     try:
-        logger.info("Warming up Voxora Whisper model in background...")
-        _STARTUP_STATE["whisper_loaded"] = await asyncio.to_thread(preload_whisper_model)
+        logger.info("Warming up Voxora models (Whisper, QualityCNN, DSP, Praat) in background...")
+        whisper_ok, quality_ok, _ = await asyncio.gather(
+            asyncio.to_thread(preload_whisper_model),
+            asyncio.to_thread(preload_quality_model),
+            asyncio.to_thread(_warmup_dsp),
+        )
+        _STARTUP_STATE["whisper_loaded"] = bool(whisper_ok)
+        _STARTUP_STATE["quality_model_loaded"] = bool(quality_ok)
         _STARTUP_STATE["gemini_client_ready"] = get_genai_client() is not None
         logger.info(
-            "Voxora ready (whisper=%s, gemini_ready=%s)",
+            "Voxora ready (whisper=%s, quality_cnn=%s, gemini_ready=%s)",
             _STARTUP_STATE["whisper_loaded"],
+            _STARTUP_STATE["quality_model_loaded"],
             _STARTUP_STATE["gemini_client_ready"],
         )
     except Exception as exc:

@@ -83,8 +83,8 @@ $FileInfo = Get-Item $FinalTarget
 
 $Metadata = @{
     filename = "Voxora.apk"
-    version_name = "1.2"
-    version_code = 3
+    version_name = "1.3"
+    version_code = 4
     build_type = $BuildType
     size_bytes = $FileInfo.Length
     sha256 = $Hash

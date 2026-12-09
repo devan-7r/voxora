@@ -771,18 +771,30 @@ body {
 .mike-glass-circle {
   position: relative;
   z-index: 2;
-  width: 82px;
-  height: 82px;
+  width: 88px;
+  height: 88px;
+  padding: 4px;
   border-radius: 50%;
+  overflow: hidden;
   background: var(--glass-bg);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border: 1.5px solid var(--glass-border);
-  box-shadow: 0 10px 26px rgba(229, 57, 53, 0.14), inset 0 1px 0 var(--glass-highlight);
+  box-shadow: 0 10px 26px rgba(117, 185, 237, 0.22), inset 0 1px 0 var(--glass-highlight);
   display: flex;
   align-items: center;
   justify-content: center;
   animation: softMicPulse 1.8s ease-in-out infinite;
+}
+
+.mike-anim-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .mike-red-core {
