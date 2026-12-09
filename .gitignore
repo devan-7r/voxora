@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+frontend/node_modules/
+frontend/dist/
+android/.gradle/
+android/**/build/
+dist_apk/

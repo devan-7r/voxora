@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F2F4F7" />
+    <title>Download Voxora — Android App</title>
+    <style>
+      :root {
+        --bg: #F2F4F7;
+        --glass: rgba(255, 255, 255, 0.92);
+        --glass-sub: rgba(255, 255, 255, 0.72);
+        --border: rgba(255, 255, 255, 0.88);
+        --blue: #75B9ED;
+        --blue-deep: #2F74AE;
+        --blue-soft: rgba(117, 185, 237, 0.16);
+        --red: #E53935;
+        --text: #202833;
+        --muted: #788492;
+        --shadow: 0 12px 32px rgba(32, 40, 51, 0.07), 0 2px 8px rgba(32, 40, 51, 0.03);
+      }
+      @supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+        :root {
+          --glass: rgba(255, 255, 255, 0.68);
+          --glass-sub: rgba(255, 255, 255, 0.54);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        padding: 20px 16px 32px;
+        display: flex;
+        justify-content: center;
+      }
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.55;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .orb-1 { width: 280px; height: 280px; top: -60px; right: -60px; background: rgba(169, 216, 245, 0.55); }
+      .orb-2 { width: 260px; height: 260px; bottom: -70px; left: -70px; background: rgba(117, 185, 237, 0.30); }
+      .wrap {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .glass {
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.95);
+        padding: 20px 18px;
+      }
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .app-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: #F2F4F7;
+        border: 1px solid rgba(255,255,255,0.95);
+        box-shadow: 0 6px 18px rgba(32,40,51,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 1.32rem;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .meta-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 14px 0;
+      }
+      .pill {
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--glass-sub);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .pill.blue {
+        background: var(--blue-soft);
+        color: var(--blue-deep);
+        border-color: rgba(169, 216, 245, 0.75);
+      }
+      .download-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 15px 18px;
+        border-radius: 16px;
+        background: var(--blue);
+        color: #FFFFFF;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 700;
+        border: 1px solid rgba(255,255,255,0.45);
+        box-shadow: 0 8px 20px rgba(117, 185, 237, 0.35);
+        transition: transform 0.15s ease, opacity 0.15s ease;
+      }
+      .download-btn:active { transform: scale(0.98); }
+      .download-btn.disabled {
+        background: #CBD5E1;
+        pointer-events: none;
+        box-shadow: none;
+      }
+      .share-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .sec-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--glass-sub);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .post-download {
+        display: none;
+        margin-top: 12px;
+        padding: 12px 13px;
+        border-radius: 16px;
+        background: var(--blue-soft);
+        border: 1px solid rgba(169, 216, 245, 0.8);
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+      .post-download.show { display: block; }
+      .qr-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .qr-box {
+        width: 112px;
+        height: 112px;
+        padding: 6px;
+        border-radius: 16px;
+        background: #FFFFFF;
+        border: 1px solid rgba(255,255,255,0.95);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .qr-box img { width: 100%; height: 100%; display: block; }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 0.98rem;
+      }
+      ol {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        color: var(--text);
+      }
+      .note {
+        margin-top: 10px;
+        font-size: 0.77rem;
+        color: var(--muted);
+        line-height: 1.42;
+      }
+      .edge-link {
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .edge-link a {
+        color: var(--blue-deep);
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+
+    <main class="wrap">
+      <section class="glass">
+        <div class="hero">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 108 108" fill="none" stroke="#8056E0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 54 H22 L27 65 L33 41 L39 63 L43 54 H46" />
+              <path d="M62 54 H65 L69 44 L75 67 L81 42 L86 54 H98" />
+              <rect x="46" y="29" width="16" height="31" rx="8" />
+              <line x1="46" y1="47" x2="62" y2="47" />
+              <line x1="46" y1="38" x2="52" y2="38" />
+              <line x1="46" y1="42" x2="52" y2="42" />
+              <path d="M40 52 C40 60 46 66 54 66 C62 66 68 60 68 52" />
+              <line x1="54" y1="66" x2="54" y2="75" />
+              <line x1="45" y1="75" x2="63" y2="75" />
+            </svg>
+          </div>
+          <div>
+            <h1>Voxora</h1>
+            <p class="sub">Understand your voice. Improve naturally. Android app powered by six AI voice specialists.</p>
+          </div>
+        </div>
+
+        <div class="meta-pills" id="metaPills">
+          <span class="pill blue">__FILENAME__</span>
+          <span class="pill">__SIZE_MB__</span>
+          <span class="pill">Version __VERSION__</span>
+          <span class="pill">__STATUS_LABEL__</span>
+        </div>
+
+        <a
+          id="downloadBtn"
+          class="download-btn __BTN_CLASS__"
+          href="/Voxora.apk"
+          download="Voxora.apk"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download Voxora
+        </a>
+
+        <div id="postDownloadTip" class="post-download">
+          <strong>Download started!</strong> When Android Chrome finishes saving
+          <strong>Voxora.apk</strong>, tap <strong>Open</strong> on the
+          download banner (or open <em>Chrome &rarr; Downloads</em>) to launch the
+          Android installer.
+        </div>
+
+        <div class="share-row">
+          <a id="waShareBtn" class="sec-btn" target="_blank" rel="noopener">
+            Share on WhatsApp
+          </a>
+          <button id="copyBtn" type="button" class="sec-btn">
+            Copy Download Link
+          </button>
+        </div>
+      </section>
+
+      <section class="glass">
+        <div class="qr-row">
+          <div class="qr-box">
+            <img id="qrImg" src="/api/download/qr.svg" alt="QR code to download Voxora" />
+          </div>
+          <div>
+            <h2>Scan on Your Phone</h2>
+            <p class="sub">
+              Point your Android camera at this QR code to open this page in Chrome and download <strong>Voxora.apk</strong>.
+            </p>
+            <p class="note" style="margin-top:6px; word-break:break-all;" id="shareUrlText"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass">
+        <h2>How to Install on Android</h2>
+        <ol>
+          <li>Tap <strong>Download Voxora</strong> above in Android Chrome.</li>
+          <li>When the download completes, tap <strong>Open</strong> at the bottom/top of Chrome (or open your <strong>Files</strong> / <strong>Downloads</strong> app and tap <code>Voxora.apk</code>).</li>
+          <li>If Android asks for permission, tap <strong>Settings</strong> &rarr; enable <strong>Allow from this source</strong> for Chrome, then return.</li>
+          <li>Tap <strong>Install</strong> to confirm installation, then open <strong>Voxora</strong> from your app drawer.</li>
+        </ol>
+        <p class="note">
+          Android always asks for your explicit approval before installing an APK from a browser—websites cannot install apps silently. SHA-256: <code>__SHA256_SHORT__</code>
+        </p>
+      </section>
+
+      <div class="edge-link">
+        Using on PC? <a href="/">Open Voxora Web App</a>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var pageUrl = window.location.origin + "/download";
+        var apkUrl = window.location.origin + "/Voxora.apk";
+        var shareText = "Download Voxora for Android: " + pageUrl + " (Direct APK: " + apkUrl + ")";
+        document.getElementById("shareUrlText").textContent = pageUrl;
+        document.getElementById("waShareBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+        var dlBtn = document.getElementById("downloadBtn");
+        dlBtn.addEventListener("click", function () {
+          document.getElementById("postDownloadTip").classList.add("show");
+        });
+
+        var copyBtn = document.getElementById("copyBtn");
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pageUrl).then(function () {
+              copyBtn.textContent = "Link Copied!";
+              setTimeout(function () { copyBtn.textContent = "Copy Download Link"; }, 2000);
+            });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

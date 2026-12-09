@@ -1,0 +1,375 @@
+{
+    "session_id": "afa15d36-36d9-4692-838e-1869fd38f9ab",
+    "report_title": "VocalHealth AI - Voice Analysis Report",
+    "coordinator_agent": "vocalhealth_coordinator",
+    "recording_mode": "free_speech",
+    "session_metadata": {
+        "client_reported_duration_seconds": 30.0,
+        "uploaded_filename": "free_30s.wav",
+        "uploaded_bytes": 960044
+    },
+    "audio_file": "upload_afa15d36-36d9-4692-838e-1869fd38f9ab.wav",
+    "recording_duration_seconds": 30.0,
+    "overall_status": "completed_with_limitations",
+    "failed_or_unavailable_sections": [],
+    "recording_quality": {
+        "status": "success",
+        "predicted_quality": "clear",
+        "confidence_percent": 100.0,
+        "scores": {
+            "clear": 100.0,
+            "noisy": 0.0,
+            "low_volume": 0.0,
+            "background_interference": 0.0
+        }
+    },
+    "sections": {
+        "pitch_analysis": {
+            "status": "success",
+            "duration_seconds": 30.0,
+            "average_pitch_hz": 99.34,
+            "minimum_pitch_hz": 64.78,
+            "maximum_pitch_hz": 400.0,
+            "pitch_range_hz": 335.22,
+            "pitch_variation_hz": 43.65
+        },
+        "voice_quality_analysis": {
+            "status": "success",
+            "duration_seconds": 30.0,
+            "jitter_local_percent": 1.686,
+            "shimmer_local_percent": 10.516,
+            "hnr_db": 8.8,
+            "note": "Measurements depend on recording quality and suitable voiced segments."
+        },
+        "speech_analysis": {
+            "status": "success",
+            "language": "en",
+            "total_words": 67,
+            "speaking_duration_seconds": 27.74,
+            "speaking_rate_wpm": 144.92,
+            "number_of_pauses": 11,
+            "total_pause_duration_seconds": 8.44,
+            "transcription": " Hello,  my  name  is  Devon.  Today  I  am  testing  my  voice  using  vocal  healthy  eye.  I  am  speaking  naturally  at  a  comfortable  speed.  I  want  to  understand  my  pitch,  speaking  clarity.  Voice  quality  and  breathing  patterns.  Hello,  my  name  is  Devon.  Today  I  am  testing  my  voice  using  vocal  healthy  eye.  I  am  speaking  naturally  at  a  comfortable  speed.  I  want  to  understand  my  pitch,  speaking  clarity.",
+            "note": "Speech timing and pause detection are approximate."
+        },
+        "low_energy_interval_analysis": {
+            "status": "success",
+            "recording_duration_seconds": 30.0,
+            "low_energy_interval_count": 12,
+            "low_energy_intervals": [
+                {
+                    "start_seconds": 0.51,
+                    "end_seconds": 0.93,
+                    "duration_seconds": 0.42
+                },
+                {
+                    "start_seconds": 1.89,
+                    "end_seconds": 2.83,
+                    "duration_seconds": 0.94
+                },
+                {
+                    "start_seconds": 5.6,
+                    "end_seconds": 6.5,
+                    "duration_seconds": 0.9
+                },
+                {
+                    "start_seconds": 9.07,
+                    "end_seconds": 10.02,
+                    "duration_seconds": 0.94
+                },
+                {
+                    "start_seconds": 11.66,
+                    "end_seconds": 12.11,
+                    "duration_seconds": 0.45
+                },
+                {
+                    "start_seconds": 13.1,
+                    "end_seconds": 14.03,
+                    "duration_seconds": 0.93
+                },
+                {
+                    "start_seconds": 16.0,
+                    "end_seconds": 16.94,
+                    "duration_seconds": 0.94
+                },
+                {
+                    "start_seconds": 17.31,
+                    "end_seconds": 17.71,
+                    "duration_seconds": 0.4
+                },
+                {
+                    "start_seconds": 18.67,
+                    "end_seconds": 19.62,
+                    "duration_seconds": 0.94
+                },
+                {
+                    "start_seconds": 22.4,
+                    "end_seconds": 23.3,
+                    "duration_seconds": 0.9
+                },
+                {
+                    "start_seconds": 25.86,
+                    "end_seconds": 26.82,
+                    "duration_seconds": 0.96
+                },
+                {
+                    "start_seconds": 28.45,
+                    "end_seconds": 28.91,
+                    "duration_seconds": 0.46
+                }
+            ],
+            "important_note": "These are silent or low-energy intervals, not confirmed breathing events. Respiratory rate cannot be calculated from this analysis."
+        },
+        "performance_coaching": {
+            "status": "success",
+            "voice_goal": "clear and confident speaking",
+            "input_speaking_rate_wpm": 144.92,
+            "input_pause_count": 11,
+            "training_plan": [
+                {
+                    "name": "Natural Pace Practice",
+                    "duration": "3 minutes",
+                    "instructions": "Read a paragraph aloud at a comfortable pace. Focus on clear and natural delivery."
+                },
+                {
+                    "name": "Sentence Flow Practice",
+                    "duration": "3 minutes",
+                    "instructions": "Read complete sentences while pausing at natural punctuation rather than between words."
+                },
+                {
+                    "name": "Articulation Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Repeat simple tongue twisters slowly and clearly. Focus on accurate pronunciation."
+                },
+                {
+                    "name": "Voice Projection Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Speak a short paragraph at a comfortable volume. Keep your posture relaxed and avoid shouting."
+                }
+            ],
+            "reminder": "These are general voice coaching exercises, not medical treatment. Stop if speaking causes pain or discomfort."
+        },
+        "safety_review": {
+            "review_type": "Technical safety and reliability review",
+            "warnings": [
+                "Pitch analysis is unavailable or has measurement limitations.",
+                "Breathing analysis detected low-energy intervals only. These are not confirmed breathing events.",
+                "Maximum pitch reached the configured 400 Hz analysis ceiling. The actual maximum may be higher; review the pitch range before interpreting it."
+            ],
+            "passed_checks": [
+                "Recording exceeded the prototype's 5-second processing threshold. This does not establish clinical or measurement sufficiency.",
+                "Recording quality was reported as clear.",
+                "Voice quality analysis completed its technical analysis.",
+                "Speech analysis completed its technical analysis."
+            ],
+            "recommendations": [
+                "Seek medical advice if you experience persistent voice changes, breathing difficulty, pain, or other concerning symptoms."
+            ],
+            "medical_diagnosis": false,
+            "final_note": "This review does not determine whether a person is healthy or has a disease. It only checks analysis limitations."
+        }
+    },
+    "agent_execution_trace": [
+        {
+            "agent": "pitch_analyst",
+            "status": "success",
+            "duration_seconds": 0.393
+        },
+        {
+            "agent": "voice_quality_analyst",
+            "status": "success",
+            "duration_seconds": 0.204
+        },
+        {
+            "agent": "speech_analyst",
+            "status": "success",
+            "duration_seconds": 1.586
+        },
+        {
+            "agent": "breathing_analyst",
+            "status": "success",
+            "duration_seconds": 0.206
+        },
+        {
+            "agent": "performance_coach",
+            "status": "success",
+            "duration_seconds": 0.0
+        },
+        {
+            "agent": "safety_reviewer",
+            "status": "success",
+            "duration_seconds": 0.0
+        },
+        {
+            "agent": "vocalhealth_coordinator",
+            "status": "success"
+        }
+    ],
+    "important_disclaimer": "This report describes technical acoustic and speech observations and general speaking exercises. It is not a medical diagnosis and cannot confirm or rule out any disease. Low-energy intervals are not confirmed breathing events. Recording quality and measurement limitations must be considered.",
+    "ui_report": {
+        "overall_summary": {
+            "summary": "Your 30.0-second voice sample shows a clear recording with an average pitch of 99.34 Hz and a speaking rate of 144.92 words per minute.",
+            "overall_status": "completed_with_limitations",
+            "key_observations": [
+                "Spoke 67 words across 11 pauses totaling 8.44 seconds.",
+                "Recorded 12 low-energy intervals during the session.",
+                "Jitter was measured at 1.686 percent with a shimmer of 10.516 percent."
+            ]
+        },
+        "pitch_analysis": {
+            "available": true,
+            "average_pitch_hz": 99.34,
+            "minimum_pitch_hz": 64.78,
+            "maximum_pitch_hz": 400.0,
+            "pitch_range_hz": 335.22,
+            "pitch_variation_hz": 43.65,
+            "explanation": "Your average pitch was 99.34 Hz, ranging from a minimum of 64.78 Hz to a maximum of 400.0 Hz with a variation of 43.65 Hz."
+        },
+        "voice_quality": {
+            "available": true,
+            "jitter_local_percent": 1.686,
+            "shimmer_local_percent": 10.516,
+            "hnr_db": 8.8,
+            "recording_quality_label": "clear",
+            "explanation": "Voice quality metrics indicate a jitter of 1.686 percent, shimmer of 10.516 percent, and a harmonics-to-noise ratio of 8.8 dB."
+        },
+        "speech_analysis": {
+            "available": true,
+            "language": "en",
+            "total_words": 67,
+            "speaking_duration_seconds": 27.74,
+            "speaking_rate_wpm": 144.92,
+            "number_of_pauses": 11,
+            "total_pause_duration_seconds": 8.44,
+            "transcription": " Hello,  my  name  is  Devon.  Today  I  am  testing  my  voice  using  vocal  healthy  eye.  I  am  speaking  naturally  at  a  comfortable  speed.  I  want  to  understand  my  pitch,  speaking  clarity.  Voice  quality  and  breathing  patterns.  Hello,  my  name  is  Devon.  Today  I  am  testing  my  voice  using  vocal  healthy  eye.  I  am  speaking  naturally  at  a  comfortable  speed.  I  want  to  understand  my  pitch,  speaking  clarity.",
+            "explanation": "You delivered 67 words at a speed of 144.92 words per minute while incorporating 11 pauses lasting 8.44 seconds in total."
+        },
+        "breathing_analysis": {
+            "available": true,
+            "low_energy_interval_count": 12,
+            "low_energy_intervals": [
+                {
+                    "start_seconds": 0.51,
+                    "end_seconds": 0.93,
+                    "duration_seconds": 0.42
+                },
+                {
+                    "start_seconds": 1.89,
+                    "end_seconds": 2.83,
+                    "duration_seconds": 0.94
+                },
+                {
+                    "start_seconds": 5.6,
+                    "end_seconds": 6.5,
+                    "duration_seconds": 0.9
+                },
+                {
+                    "start_seconds": 9.07,
+                    "end_seconds": 10.02,
+                    "duration_seconds": 0.94
+                },
+                {
+                    "start_seconds": 11.66,
+                    "end_seconds": 12.11,
+                    "duration_seconds": 0.45
+                },
+                {
+                    "start_seconds": 13.1,
+                    "end_seconds": 14.03,
+                    "duration_seconds": 0.93
+                },
+                {
+                    "start_seconds": 16.0,
+                    "end_seconds": 16.94,
+                    "duration_seconds": 0.94
+                },
+                {
+                    "start_seconds": 17.31,
+                    "end_seconds": 17.71,
+                    "duration_seconds": 0.4
+                },
+                {
+                    "start_seconds": 18.67,
+                    "end_seconds": 19.62,
+                    "duration_seconds": 0.94
+                },
+                {
+                    "start_seconds": 22.4,
+                    "end_seconds": 23.3,
+                    "duration_seconds": 0.9
+                },
+                {
+                    "start_seconds": 25.86,
+                    "end_seconds": 26.82,
+                    "duration_seconds": 0.96
+                },
+                {
+                    "start_seconds": 28.45,
+                    "end_seconds": 28.91,
+                    "duration_seconds": 0.46
+                }
+            ],
+            "explanation": "The analysis recorded 12 low-energy intervals during your speech.",
+            "limitations": "These are silent or low-energy intervals, not confirmed breathing events. Respiratory rate cannot be calculated from this analysis."
+        },
+        "voice_strengths": [
+            "Clear audio quality",
+            "Consistent word count delivery"
+        ],
+        "areas_to_improve": [
+            "Manage pause frequency",
+            "Balance low-energy intervals"
+        ],
+        "personalized_feedback": {
+            "available": true,
+            "exercises": [
+                {
+                    "name": "Natural Pace Practice",
+                    "duration": "3 minutes",
+                    "instructions": "Read a paragraph aloud at a comfortable pace. Focus on clear and natural delivery."
+                },
+                {
+                    "name": "Sentence Flow Practice",
+                    "duration": "3 minutes",
+                    "instructions": "Read complete sentences while pausing at natural punctuation rather than between words."
+                },
+                {
+                    "name": "Articulation Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Repeat simple tongue twisters slowly and clearly. Focus on accurate pronunciation."
+                },
+                {
+                    "name": "Voice Projection Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Speak a short paragraph at a comfortable volume. Keep your posture relaxed and avoid shouting."
+                }
+            ],
+            "suggestions": [
+                "Try Natural Pace Practice to regulate your speaking tempo.",
+                "Use Sentence Flow Practice to improve continuity between words."
+            ],
+            "reminder": "These are general voice coaching exercises, not medical treatment. Stop if speaking causes pain or discomfort."
+        },
+        "safety_and_reliability": {
+            "warnings": [
+                "Pitch analysis is unavailable or has measurement limitations.",
+                "Breathing analysis detected low-energy intervals only. These are not confirmed breathing events.",
+                "Maximum pitch reached the configured 400 Hz analysis ceiling. The actual maximum may be higher; review the pitch range before interpreting it."
+            ],
+            "passed_checks": [
+                "Recording exceeded the prototype's 5-second processing threshold. This does not establish clinical or measurement sufficiency.",
+                "Recording quality was reported as clear.",
+                "Voice quality analysis completed its technical analysis.",
+                "Speech analysis completed its technical analysis."
+            ],
+            "recommendations": [
+                "Seek medical advice if you experience persistent voice changes, breathing difficulty, pain, or other concerning symptoms."
+            ],
+            "unavailable_sections": [],
+            "medical_diagnosis": false,
+            "final_note": "This review does not determine whether a person is healthy or has a disease. It only checks analysis limitations."
+        }
+    },
+    "ai_synthesis_mode": "gemini_3_5_flash_lite",
+    "processing_time_seconds": 3.208
+}

@@ -1,0 +1,249 @@
+{
+    "session_id": "6a992689-3748-4e32-972b-db207d196ee4",
+    "report_title": "Voxora - Voice Analysis Report",
+    "coordinator_agent": "vocalhealth_coordinator",
+    "recording_mode": "free_speech",
+    "session_metadata": {
+        "client_reported_duration_seconds": 6.0,
+        "uploaded_filename": "noisy.wav",
+        "uploaded_bytes": 192044
+    },
+    "audio_file": "upload_6a992689-3748-4e32-972b-db207d196ee4.wav",
+    "recording_duration_seconds": 6.0,
+    "overall_status": "completed_with_limitations",
+    "failed_or_unavailable_sections": [],
+    "recording_quality": {
+        "status": "success",
+        "predicted_quality": "clear",
+        "confidence_percent": 96.04,
+        "scores": {
+            "clear": 96.04,
+            "noisy": 0.0,
+            "low_volume": 0.0,
+            "background_interference": 3.96
+        }
+    },
+    "recording_alert": null,
+    "sections": {
+        "pitch_analysis": {
+            "status": "success",
+            "duration_seconds": 6.0,
+            "average_pitch_hz": 91.71,
+            "minimum_pitch_hz": 64.78,
+            "maximum_pitch_hz": 363.61,
+            "pitch_range_hz": 298.83,
+            "pitch_variation_hz": 39.83
+        },
+        "voice_quality_analysis": {
+            "status": "success",
+            "duration_seconds": 6.0,
+            "jitter_local_percent": null,
+            "shimmer_local_percent": null,
+            "hnr_db": -5.7,
+            "note": "Measurements depend on recording quality and suitable voiced segments."
+        },
+        "speech_analysis": {
+            "status": "success",
+            "language": "nn",
+            "total_words": 0,
+            "speaking_duration_seconds": 0,
+            "speaking_rate_wpm": 0,
+            "number_of_pauses": 0,
+            "total_pause_duration_seconds": 0,
+            "transcription": "",
+            "note": "Speech timing and pause detection are approximate."
+        },
+        "low_energy_interval_analysis": {
+            "status": "success",
+            "recording_duration_seconds": 6.0,
+            "low_energy_interval_count": 0,
+            "low_energy_intervals": [],
+            "important_note": "These are silent or low-energy intervals, not confirmed breathing events. Respiratory rate cannot be calculated from this analysis."
+        },
+        "performance_coaching": {
+            "status": "success",
+            "voice_goal": "clear and confident speaking",
+            "input_speaking_rate_wpm": 0.0,
+            "input_pause_count": 0,
+            "training_plan": [
+                {
+                    "name": "Natural Pace Practice",
+                    "duration": "3 minutes",
+                    "instructions": "Read a paragraph aloud at a comfortable pace. Focus on clear and natural delivery."
+                },
+                {
+                    "name": "Articulation Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Repeat simple tongue twisters slowly and clearly. Focus on accurate pronunciation."
+                },
+                {
+                    "name": "Voice Projection Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Speak a short paragraph at a comfortable volume. Keep your posture relaxed and avoid shouting."
+                }
+            ],
+            "reminder": "These are general voice coaching exercises, not medical treatment. Stop if speaking causes pain or discomfort."
+        },
+        "safety_review": {
+            "review_type": "Technical safety and reliability review",
+            "warnings": [
+                "Breathing analysis detected low-energy intervals only. These are not confirmed breathing events.",
+                "Recording is shorter than the 30-second target. Measurements may be less representative than a full 30-second sample."
+            ],
+            "passed_checks": [
+                "Recording exceeded the prototype's 5-second processing threshold. This does not establish clinical or measurement sufficiency.",
+                "Recording quality was reported as clear.",
+                "Pitch analysis completed its technical analysis.",
+                "Voice quality analysis completed its technical analysis.",
+                "Speech analysis completed its technical analysis."
+            ],
+            "recommendations": [
+                "Seek medical advice if you experience persistent voice changes, breathing difficulty, pain, or other concerning symptoms."
+            ],
+            "medical_diagnosis": false,
+            "final_note": "This review does not determine whether a person is healthy or has a disease. It only checks analysis limitations."
+        }
+    },
+    "agent_execution_trace": [
+        {
+            "agent": "pitch_analyst",
+            "status": "success",
+            "duration_seconds": 0.124
+        },
+        {
+            "agent": "voice_quality_analyst",
+            "status": "success",
+            "duration_seconds": 0.096
+        },
+        {
+            "agent": "speech_analyst",
+            "status": "success",
+            "duration_seconds": 0.723
+        },
+        {
+            "agent": "breathing_analyst",
+            "status": "success",
+            "duration_seconds": 0.096
+        },
+        {
+            "agent": "performance_coach",
+            "status": "success",
+            "duration_seconds": 0.0
+        },
+        {
+            "agent": "safety_reviewer",
+            "status": "success",
+            "duration_seconds": 0.0
+        },
+        {
+            "agent": "vocalhealth_coordinator",
+            "status": "success"
+        }
+    ],
+    "important_disclaimer": "This report describes technical acoustic and speech observations and general speaking exercises. It is not a medical diagnosis and cannot confirm or rule out any disease. Low-energy intervals are not confirmed breathing events. Recording quality and measurement limitations must be considered.",
+    "ui_report": {
+        "mike_report": {
+            "greeting": "Great job! Natural & clear delivery ✨",
+            "intro": "6s speak freely analyzed by Voxora.",
+            "feedback_paragraph": "Expressive pitch variation keeps your delivery engaging. Lower harmonics-to-noise ratio may reflect microphone noise or vocal breathiness; try recording in a quieter room.",
+            "improvement_tip": "Natural Pace Practice (3 minutes): Read a paragraph aloud at a comfortable pace. Focus on clear and natural delivery."
+        },
+        "overall_summary": {
+            "summary": "Your 6.0-second Speak Freely recording has been analyzed by all six Voxora agents, with noted measurement or recording-environment limitations.",
+            "overall_status": "completed_with_limitations",
+            "key_observations": [
+                "Your average measured pitch was 91.71 Hz with 39.83 Hz variation.",
+                "Acoustic harmonics-to-noise ratio (HNR) measured -5.7 dB.",
+                "Transcribed 0 words at roughly 0 words per minute with 0 detected pauses.",
+                "Detected 0 low-energy/silent intervals (>= 0.25s). These are pauses in sound, not confirmed breaths."
+            ]
+        },
+        "pitch_analysis": {
+            "available": true,
+            "average_pitch_hz": 91.71,
+            "minimum_pitch_hz": 64.78,
+            "maximum_pitch_hz": 363.61,
+            "pitch_range_hz": 298.83,
+            "pitch_variation_hz": 39.83,
+            "explanation": "Your average pitch was 91.71 Hz, ranging from 64.78 Hz to 363.61 Hz. Pitch varies naturally across individuals and speaking styles."
+        },
+        "voice_quality": {
+            "available": true,
+            "jitter_local_percent": null,
+            "shimmer_local_percent": null,
+            "hnr_db": -5.7,
+            "recording_quality_label": "clear",
+            "explanation": "Jitter (None%) and shimmer (None%) reflect cycle-to-cycle frequency and amplitude steadiness, while HNR (-5.7 dB) reflects tonal clarity versus noise. Microphone quality and room noise strongly influence these values."
+        },
+        "speech_analysis": {
+            "available": true,
+            "language": "nn",
+            "total_words": 0,
+            "speaking_duration_seconds": 0,
+            "speaking_rate_wpm": 0,
+            "number_of_pauses": 0,
+            "total_pause_duration_seconds": 0,
+            "transcription": "",
+            "explanation": "Detected 0 words at an estimated 0 words/minute with 0 pauses totaling 0s."
+        },
+        "breathing_analysis": {
+            "available": true,
+            "low_energy_interval_count": 0,
+            "low_energy_intervals": [],
+            "explanation": "Found 0 quiet or low-energy pauses (>= 0.25s). These reflect quiet gaps in speech, not confirmed breathing events or respiratory rate.",
+            "limitations": "These are silent or low-energy intervals, not confirmed breathing events. Respiratory rate cannot be calculated from this analysis."
+        },
+        "voice_strengths": [
+            "Expressive pitch variation keeps your delivery engaging."
+        ],
+        "areas_to_improve": [
+            "Lower harmonics-to-noise ratio may reflect microphone noise or vocal breathiness; try recording in a quieter room."
+        ],
+        "personalized_feedback": {
+            "available": true,
+            "exercises": [
+                {
+                    "name": "Natural Pace Practice",
+                    "duration": "3 minutes",
+                    "instructions": "Read a paragraph aloud at a comfortable pace. Focus on clear and natural delivery."
+                },
+                {
+                    "name": "Articulation Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Repeat simple tongue twisters slowly and clearly. Focus on accurate pronunciation."
+                },
+                {
+                    "name": "Voice Projection Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Speak a short paragraph at a comfortable volume. Keep your posture relaxed and avoid shouting."
+                }
+            ],
+            "suggestions": [
+                "Practice speaking at a steady, relaxed pace in a quiet room.",
+                "Stay hydrated and avoid straining or shouting during practice."
+            ],
+            "reminder": "These are general voice coaching exercises, not medical treatment. Stop if speaking causes pain or discomfort."
+        },
+        "safety_and_reliability": {
+            "warnings": [
+                "Breathing analysis detected low-energy intervals only. These are not confirmed breathing events.",
+                "Recording is shorter than the 30-second target. Measurements may be less representative than a full 30-second sample."
+            ],
+            "passed_checks": [
+                "Recording exceeded the prototype's 5-second processing threshold. This does not establish clinical or measurement sufficiency.",
+                "Recording quality was reported as clear.",
+                "Pitch analysis completed its technical analysis.",
+                "Voice quality analysis completed its technical analysis.",
+                "Speech analysis completed its technical analysis."
+            ],
+            "recommendations": [
+                "Seek medical advice if you experience persistent voice changes, breathing difficulty, pain, or other concerning symptoms."
+            ],
+            "unavailable_sections": [],
+            "medical_diagnosis": false,
+            "final_note": "This review does not determine whether a person is healthy or has a disease. It only checks analysis limitations."
+        }
+    },
+    "ai_synthesis_mode": "fallback_fast_timeout",
+    "processing_time_seconds": 3.239
+}

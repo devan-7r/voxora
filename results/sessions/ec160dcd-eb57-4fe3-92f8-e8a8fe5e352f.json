@@ -1,0 +1,378 @@
+{
+    "session_id": "ec160dcd-eb57-4fe3-92f8-e8a8fe5e352f",
+    "report_title": "Voxora - Voice Analysis Report",
+    "coordinator_agent": "vocalhealth_coordinator",
+    "recording_mode": "read",
+    "session_metadata": {
+        "platform": "android",
+        "mode": "read",
+        "language": "en",
+        "passage_id": "en_morning_walk",
+        "passage_title": "A Calm Morning Walk",
+        "client_reported_duration_seconds": 30.0,
+        "uploaded_filename": "recording.wav",
+        "uploaded_bytes": 953046
+    },
+    "audio_file": "upload_ec160dcd-eb57-4fe3-92f8-e8a8fe5e352f.wav",
+    "recording_duration_seconds": 29.78,
+    "overall_status": "completed_with_limitations",
+    "failed_or_unavailable_sections": [],
+    "recording_quality": {
+        "status": "success",
+        "predicted_quality": "clear",
+        "confidence_percent": 100.0,
+        "scores": {
+            "clear": 100.0,
+            "noisy": 0.0,
+            "low_volume": 0.0,
+            "background_interference": 0.0
+        }
+    },
+    "sections": {
+        "pitch_analysis": {
+            "status": "success",
+            "duration_seconds": 29.78,
+            "average_pitch_hz": 151.8,
+            "minimum_pitch_hz": 64.78,
+            "maximum_pitch_hz": 400.0,
+            "pitch_range_hz": 335.22,
+            "pitch_variation_hz": 48.58
+        },
+        "voice_quality_analysis": {
+            "status": "success",
+            "duration_seconds": 29.78,
+            "jitter_local_percent": 2.0,
+            "shimmer_local_percent": 9.689,
+            "hnr_db": 11.12,
+            "note": "Measurements depend on recording quality and suitable voiced segments."
+        },
+        "speech_analysis": {
+            "status": "success",
+            "language": "en",
+            "total_words": 65,
+            "speaking_duration_seconds": 25.42,
+            "speaking_rate_wpm": 153.42,
+            "number_of_pauses": 8,
+            "total_pause_duration_seconds": 5.34,
+            "transcription": " Her  calm  morning  walk,  yearly  each  morning  I  like  to  step  outside  the  inside  the  cool  fresh  air.  The  quiet  street  slowly  wakes  up  as  birds  sing  in  the  tall  green  trees,  taking  a  short  walk,  helps  clear  my  mind,  before  the  busy  day  begins.  I  breathe  steadily,  keep  my  shoulders  relaxed  and  speak  with  calm  natural  voice.  That's  all.  And  then  there's  my  pitch.",
+            "note": "Speech timing and pause detection are approximate."
+        },
+        "low_energy_interval_analysis": {
+            "status": "success",
+            "recording_duration_seconds": 29.78,
+            "low_energy_interval_count": 12,
+            "low_energy_intervals": [
+                {
+                    "start_seconds": 0.0,
+                    "end_seconds": 1.49,
+                    "duration_seconds": 1.49
+                },
+                {
+                    "start_seconds": 2.75,
+                    "end_seconds": 3.39,
+                    "duration_seconds": 0.64
+                },
+                {
+                    "start_seconds": 7.7,
+                    "end_seconds": 8.67,
+                    "duration_seconds": 0.98
+                },
+                {
+                    "start_seconds": 12.58,
+                    "end_seconds": 13.38,
+                    "duration_seconds": 0.8
+                },
+                {
+                    "start_seconds": 14.56,
+                    "end_seconds": 15.34,
+                    "duration_seconds": 0.78
+                },
+                {
+                    "start_seconds": 16.7,
+                    "end_seconds": 17.46,
+                    "duration_seconds": 0.75
+                },
+                {
+                    "start_seconds": 18.93,
+                    "end_seconds": 19.34,
+                    "duration_seconds": 0.42
+                },
+                {
+                    "start_seconds": 20.54,
+                    "end_seconds": 21.14,
+                    "duration_seconds": 0.59
+                },
+                {
+                    "start_seconds": 22.4,
+                    "end_seconds": 22.72,
+                    "duration_seconds": 0.32
+                },
+                {
+                    "start_seconds": 25.62,
+                    "end_seconds": 26.72,
+                    "duration_seconds": 1.1
+                },
+                {
+                    "start_seconds": 27.17,
+                    "end_seconds": 28.16,
+                    "duration_seconds": 0.99
+                },
+                {
+                    "start_seconds": 29.17,
+                    "end_seconds": 29.78,
+                    "duration_seconds": 0.61
+                }
+            ],
+            "important_note": "These are silent or low-energy intervals, not confirmed breathing events. Respiratory rate cannot be calculated from this analysis."
+        },
+        "performance_coaching": {
+            "status": "success",
+            "voice_goal": "clear and confident speaking",
+            "input_speaking_rate_wpm": 153.42,
+            "input_pause_count": 8,
+            "training_plan": [
+                {
+                    "name": "Natural Pace Practice",
+                    "duration": "3 minutes",
+                    "instructions": "Read a paragraph aloud at a comfortable pace. Focus on clear and natural delivery."
+                },
+                {
+                    "name": "Articulation Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Repeat simple tongue twisters slowly and clearly. Focus on accurate pronunciation."
+                },
+                {
+                    "name": "Voice Projection Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Speak a short paragraph at a comfortable volume. Keep your posture relaxed and avoid shouting."
+                }
+            ],
+            "reminder": "These are general voice coaching exercises, not medical treatment. Stop if speaking causes pain or discomfort."
+        },
+        "safety_review": {
+            "review_type": "Technical safety and reliability review",
+            "warnings": [
+                "Pitch analysis is unavailable or has measurement limitations.",
+                "Breathing analysis detected low-energy intervals only. These are not confirmed breathing events.",
+                "Recording is shorter than the 30-second target. Measurements may be less representative than a full 30-second sample.",
+                "Maximum pitch reached the configured 400 Hz analysis ceiling. The actual maximum may be higher; review the pitch range before interpreting it."
+            ],
+            "passed_checks": [
+                "Recording exceeded the prototype's 5-second processing threshold. This does not establish clinical or measurement sufficiency.",
+                "Recording quality was reported as clear.",
+                "Voice quality analysis completed its technical analysis.",
+                "Speech analysis completed its technical analysis."
+            ],
+            "recommendations": [
+                "Seek medical advice if you experience persistent voice changes, breathing difficulty, pain, or other concerning symptoms."
+            ],
+            "medical_diagnosis": false,
+            "final_note": "This review does not determine whether a person is healthy or has a disease. It only checks analysis limitations."
+        }
+    },
+    "agent_execution_trace": [
+        {
+            "agent": "pitch_analyst",
+            "status": "success",
+            "duration_seconds": 0.458
+        },
+        {
+            "agent": "voice_quality_analyst",
+            "status": "success",
+            "duration_seconds": 0.21
+        },
+        {
+            "agent": "speech_analyst",
+            "status": "success",
+            "duration_seconds": 1.347
+        },
+        {
+            "agent": "breathing_analyst",
+            "status": "success",
+            "duration_seconds": 0.216
+        },
+        {
+            "agent": "performance_coach",
+            "status": "success",
+            "duration_seconds": 0.0
+        },
+        {
+            "agent": "safety_reviewer",
+            "status": "success",
+            "duration_seconds": 0.0
+        },
+        {
+            "agent": "vocalhealth_coordinator",
+            "status": "success"
+        }
+    ],
+    "important_disclaimer": "This report describes technical acoustic and speech observations and general speaking exercises. It is not a medical diagnosis and cannot confirm or rule out any disease. Low-energy intervals are not confirmed breathing events. Recording quality and measurement limitations must be considered.",
+    "ui_report": {
+        "mike_report": {
+            "greeting": "Great vocal energy today! 🌟",
+            "intro": "Here is your Voxora summary.",
+            "feedback_paragraph": "Your speaking rate was lively at 153.42 wpm. Try pacing your words to add more control.",
+            "improvement_tip": "Practice natural pacing to balance your speech rhythm."
+        },
+        "overall_summary": {
+            "summary": "The session lasted 29.78 seconds with clear audio and 4 warnings, capturing 65 words spoken across 8 pauses totaling 5.34 seconds.",
+            "overall_status": "completed_with_limitations",
+            "key_observations": [
+                "Spoke 65 words at 153.42 wpm",
+                "Recorded 8 pauses lasting 5.34 seconds",
+                "Observed 12 low-energy intervals"
+            ]
+        },
+        "pitch_analysis": {
+            "available": true,
+            "average_pitch_hz": 151.8,
+            "minimum_pitch_hz": 64.78,
+            "maximum_pitch_hz": 400.0,
+            "pitch_range_hz": 335.22,
+            "pitch_variation_hz": 48.58,
+            "explanation": "Your pitch averaged 151.8 Hz, ranging from a minimum of 64.78 Hz to a maximum of 400.0 Hz with a variance of 48.58 Hz."
+        },
+        "voice_quality": {
+            "available": true,
+            "jitter_local_percent": 2.0,
+            "shimmer_local_percent": 9.689,
+            "hnr_db": 11.12,
+            "recording_quality_label": "clear",
+            "explanation": "Voice quality metrics show a jitter percentage of 2.0, shimmer percentage of 9.689, and an HNR of 11.12 dB."
+        },
+        "speech_analysis": {
+            "available": true,
+            "language": "en",
+            "total_words": 65,
+            "speaking_duration_seconds": 25.42,
+            "speaking_rate_wpm": 153.42,
+            "number_of_pauses": 8,
+            "total_pause_duration_seconds": 5.34,
+            "transcription": " Her  calm  morning  walk,  yearly  each  morning  I  like  to  step  outside  the  inside  the  cool  fresh  air.  The  quiet  street  slowly  wakes  up  as  birds  sing  in  the  tall  green  trees,  taking  a  short  walk,  helps  clear  my  mind,  before  the  busy  day  begins.  I  breathe  steadily,  keep  my  shoulders  relaxed  and  speak  with  calm  natural  voice.  That's  all.  And  then  there's  my  pitch.",
+            "explanation": "Speech analysis recorded 65 words, a speaking rate of 153.42 wpm, 8 pauses, and 5.34 seconds of pause time."
+        },
+        "breathing_analysis": {
+            "available": true,
+            "low_energy_interval_count": 12,
+            "low_energy_intervals": [
+                {
+                    "start_seconds": 0.0,
+                    "end_seconds": 1.49,
+                    "duration_seconds": 1.49
+                },
+                {
+                    "start_seconds": 2.75,
+                    "end_seconds": 3.39,
+                    "duration_seconds": 0.64
+                },
+                {
+                    "start_seconds": 7.7,
+                    "end_seconds": 8.67,
+                    "duration_seconds": 0.98
+                },
+                {
+                    "start_seconds": 12.58,
+                    "end_seconds": 13.38,
+                    "duration_seconds": 0.8
+                },
+                {
+                    "start_seconds": 14.56,
+                    "end_seconds": 15.34,
+                    "duration_seconds": 0.78
+                },
+                {
+                    "start_seconds": 16.7,
+                    "end_seconds": 17.46,
+                    "duration_seconds": 0.75
+                },
+                {
+                    "start_seconds": 18.93,
+                    "end_seconds": 19.34,
+                    "duration_seconds": 0.42
+                },
+                {
+                    "start_seconds": 20.54,
+                    "end_seconds": 21.14,
+                    "duration_seconds": 0.59
+                },
+                {
+                    "start_seconds": 22.4,
+                    "end_seconds": 22.72,
+                    "duration_seconds": 0.32
+                },
+                {
+                    "start_seconds": 25.62,
+                    "end_seconds": 26.72,
+                    "duration_seconds": 1.1
+                },
+                {
+                    "start_seconds": 27.17,
+                    "end_seconds": 28.16,
+                    "duration_seconds": 0.99
+                },
+                {
+                    "start_seconds": 29.17,
+                    "end_seconds": 29.78,
+                    "duration_seconds": 0.61
+                }
+            ],
+            "explanation": "Recorded 12 low-energy intervals during the session.",
+            "limitations": "These are silent or low-energy intervals, not confirmed breathing events. Respiratory rate cannot be calculated from this analysis."
+        },
+        "voice_strengths": [
+            "Good overall clarity",
+            "Engaging speaking rate of 153.42 wpm"
+        ],
+        "areas_to_improve": [
+            "Manage the 8 pauses",
+            "Consider the 4 warnings"
+        ],
+        "personalized_feedback": {
+            "available": true,
+            "exercises": [
+                {
+                    "name": "Natural Pace Practice",
+                    "duration": "3 minutes",
+                    "instructions": "Read a paragraph aloud at a comfortable pace. Focus on clear and natural delivery."
+                },
+                {
+                    "name": "Articulation Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Repeat simple tongue twisters slowly and clearly. Focus on accurate pronunciation."
+                },
+                {
+                    "name": "Voice Projection Practice",
+                    "duration": "2 minutes",
+                    "instructions": "Speak a short paragraph at a comfortable volume. Keep your posture relaxed and avoid shouting."
+                }
+            ],
+            "suggestions": [
+                "Try Natural Pace Practice",
+                "Incorporate Articulation Practice"
+            ],
+            "reminder": "These are general voice coaching exercises, not medical treatment. Stop if speaking causes pain or discomfort."
+        },
+        "safety_and_reliability": {
+            "warnings": [
+                "Pitch analysis is unavailable or has measurement limitations.",
+                "Breathing analysis detected low-energy intervals only. These are not confirmed breathing events.",
+                "Recording is shorter than the 30-second target. Measurements may be less representative than a full 30-second sample.",
+                "Maximum pitch reached the configured 400 Hz analysis ceiling. The actual maximum may be higher; review the pitch range before interpreting it."
+            ],
+            "passed_checks": [
+                "Recording exceeded the prototype's 5-second processing threshold. This does not establish clinical or measurement sufficiency.",
+                "Recording quality was reported as clear.",
+                "Voice quality analysis completed its technical analysis.",
+                "Speech analysis completed its technical analysis."
+            ],
+            "recommendations": [
+                "Seek medical advice if you experience persistent voice changes, breathing difficulty, pain, or other concerning symptoms."
+            ],
+            "unavailable_sections": [],
+            "medical_diagnosis": false,
+            "final_note": "This review does not determine whether a person is healthy or has a disease. It only checks analysis limitations."
+        }
+    },
+    "ai_synthesis_mode": "gemini_3_5_flash_lite",
+    "processing_time_seconds": 3.611
+}

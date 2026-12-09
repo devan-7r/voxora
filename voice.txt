@@ -1,0 +1,595 @@
+# MASTER PROMPT: VOCALHEALTH AI — MULTI-AGENT MOBILE APPLICATION + ANDROID APK
+
+Act as a senior full-stack developer, AI/ML engineer, mobile application architect, UI/UX designer and Android build engineer.
+
+Your task is to transform my EXISTING VocalHealth AI multi-agent project into a fully functional, beautiful, lightweight, mobile-first Android application and generate an installable APK.
+
+IMPORTANT: This is an existing AI project. Do not recreate the agents from scratch, replace working implementations, or discard existing functionality.
+
+First inspect the entire existing project, understand its architecture, identify all agents, dependencies, existing models, coordinator, analysis pipeline, API configurations and output schemas.
+
+Then implement the application by integrating the existing system.
+
+---
+
+## 1. EXISTING AI ARCHITECTURE — PRESERVE IT
+
+We already have six agents and one coordinator.
+
+Existing agents:
+
+1. pitch_analyst
+2. voice_quality_analyst
+3. speech_analyst
+4. breathing_analyst
+5. performance_coach
+6. safety_reviewer
+
+Main coordinator:
+
+vocalhealth_coordinator
+
+Existing technology:
+
+- Python
+- Google ADK
+- Gemini API
+- Gemini 3.5 Flash Lite
+- Existing shared Gemini API key
+- Existing coordinator.py
+- Existing JSON report generation
+
+Existing Python pipeline functions:
+
+- analyze_pitch()
+- analyze_voice_quality()
+- analyze_speech()
+- analyze_breathing()
+- create_voice_training_plan()
+- review_analysis()
+
+Existing output:
+
+results/vocalhealth_report.json
+
+MANDATORY:
+
+- Reuse the existing six agents.
+- Connect all agents through the existing coordinator.
+- Preserve the working analysis pipeline.
+- Do not create duplicate agents.
+- Do not hardcode sample AI responses.
+- Do not generate fake analysis results.
+- Preserve existing report fields and handle unavailable analysis sections correctly.
+- Secure API credentials using environment variables.
+- Never expose Gemini API keys inside frontend code or APK files.
+
+---
+
+## 2. APPLICATION PURPOSE
+
+VocalHealth AI is a voice-analysis and voice-feedback mobile application.
+
+The application allows users to record their voice in two different modes.
+
+MODE 1: READ AND SPEAK
+
+MODE 2: SPEAK FREELY
+
+Both modes must record exactly 30 seconds of voice and send the recording to the existing multi-agent analysis system.
+
+The AI must analyze the recording and generate an understandable voice analysis report.
+
+The application must be suitable primarily for Android smartphones.
+
+---
+
+## 3. UI DESIGN AND COLOR SYSTEM
+
+Follow this design system throughout the entire application.
+
+Background:
+- Light grey (#F2F4F7 or a visually similar shade).
+
+Primary icons:
+- Light blue (#75B9ED).
+
+Secondary colors:
+- White cards.
+- Dark grey text.
+- Subtle grey borders.
+- Minimal shadows.
+
+Microphone:
+- Red (#E53935).
+
+Design requirements:
+
+- Modern and professional UI.
+- Clean spacing.
+- Rounded corners.
+- Beautiful typography.
+- Minimalistic interface.
+- Smooth animations.
+- Mobile-first responsive layout.
+- No unnecessary gradients.
+- No excessive colors.
+- No clutter.
+
+IMPORTANT: Do not add unnecessary features.
+
+The application must contain ONLY the two recording modes and the voice analysis/report experience.
+
+Do not add:
+- Login or registration.
+- Social media.
+- Payment pages.
+- Subscription pages.
+- Chatbot.
+- Community.
+- Extra dashboards.
+- Unnecessary settings.
+- Unnecessary navigation menus.
+- Unrequested features.
+
+---
+
+## 4. HOME SCREEN — TWO DASHBOARDS
+
+Create a simple home screen with VocalHealth AI branding.
+
+Display exactly two primary dashboard cards.
+
+CARD 1: READ AND SPEAK
+
+Icon: Light blue book/microphone icon.
+
+Title: Read & Speak
+
+Description:
+"Read a simple passage aloud for 30 seconds. Let our AI understand your voice."
+
+When the user opens this dashboard:
+
+1. Display a short, easy-to-read English passage.
+2. The passage should use simple vocabulary.
+3. Text must be comfortable to read on a smartphone.
+4. Provide a Start Recording button.
+5. Request microphone permission when necessary.
+6. Record the user's reading for exactly 30 seconds.
+7. Show a live 30-second countdown.
+8. Show a recording animation and waveform.
+9. Automatically stop recording at 30 seconds.
+10. Send the recorded audio to the backend.
+11. Trigger the existing multi-agent analysis pipeline.
+12. Display the final report.
+
+Provide multiple simple passages that can be selected or rotated between sessions.
+
+CARD 2: SPEAK FREELY
+
+Icon: Light blue microphone icon.
+
+Title: Speak Freely
+
+Description:
+"Speak naturally about anything for 30 seconds. Our AI will analyze your voice."
+
+When the user opens this dashboard:
+
+1. Display a simple instruction:
+   "Talk about anything you like. You can describe your day, share an experience, or talk about something interesting."
+2. Provide a Start Recording button.
+3. Request microphone permission when necessary.
+4. Record the user's natural speech for exactly 30 seconds.
+5. Show a countdown timer.
+6. Display a live audio waveform.
+7. Automatically stop recording after 30 seconds.
+8. Upload the audio to the backend.
+9. Trigger all six existing agents through the coordinator.
+10. Generate the final voice report.
+11. Display the report using the microphone animation described below.
+
+Both recording modes must use the same analysis architecture while retaining the selected recording mode in the report metadata.
+
+---
+
+## 5. MICROPHONE ANIMATION — IMPORTANT
+
+This is a key visual feature.
+
+After recording is completed, transition to a dedicated analysis/result animation.
+
+Design:
+
+1. Display a prominent red microphone in the center.
+2. Use a soft circular background around the microphone.
+3. Animate the microphone with a subtle pulse.
+4. Display sound-wave animations around it.
+5. Show a short message:
+   "Your voice is being understood..."
+6. The animation must communicate that the AI agents are analyzing the recording.
+
+When the report is ready:
+
+1. Show the red microphone.
+2. Animate the report feedback emerging from the microphone.
+3. Display report sections as smoothly appearing text/cards around or below the microphone.
+4. Use subtle fade-in and upward motion animations.
+5. Once the complete report has appeared, gradually fade out the microphone.
+6. Keep the report visible and readable.
+
+The animation must be smooth, lightweight and optimized for mobile devices.
+
+Do not let the microphone cover the report text.
+
+Do not create distracting animations.
+
+---
+
+## 6. MULTI-AGENT VOICE ANALYSIS
+
+This is the core functionality.
+
+Connect the mobile frontend to the existing Python backend.
+
+Audio processing workflow:
+
+Mobile recording
+→ Audio upload
+→ Backend validation
+→ Existing coordinator.py
+→ Six existing agents
+→ Analysis aggregation
+→ Safety review
+→ JSON report
+→ Mobile report display.
+
+Each agent must contribute its actual analysis.
+
+PITCH ANALYST:
+Analyze supported pitch-related features, including:
+- Average pitch.
+- Pitch range.
+- Pitch variation.
+- Relevant pitch patterns.
+
+VOICE QUALITY ANALYST:
+Analyze supported voice characteristics, including:
+- Voice quality.
+- Stability.
+- Relevant acoustic characteristics.
+- Potentially useful observations from the available audio features.
+
+SPEECH ANALYST:
+Analyze:
+- Speech clarity.
+- Speaking rate.
+- Pauses.
+- Speech patterns.
+- Articulation where supported.
+
+BREATHING ANALYST:
+Analyze:
+- Breathing-related observations.
+- Pauses.
+- Breath patterns where supported.
+- Relevant limitations.
+
+PERFORMANCE COACH:
+Generate:
+- Personalized voice feedback.
+- Strengths.
+- Areas for improvement.
+- Practical exercises.
+- Actionable suggestions.
+
+SAFETY REVIEWER:
+Check:
+- Reliability of the available analysis.
+- Missing or insufficient data.
+- Unavailable sections.
+- Unsupported health claims.
+- Appropriate wording of feedback.
+
+COORDINATOR:
+Combine all agent outputs and produce one consistent final report.
+
+Do not invent measurements when audio processing fails or when a feature cannot be measured reliably.
+
+---
+
+## 7. VOICE ANALYSIS REPORT UI
+
+Create an attractive, easy-to-understand report.
+
+The report must be readable by ordinary users, not just technical users.
+
+Display these sections whenever supported by the actual analysis:
+
+A. OVERALL VOICE SUMMARY
+- Short summary of the user's voice.
+- Overall analysis status.
+- Key observations.
+
+B. PITCH ANALYSIS
+- Average pitch.
+- Pitch range.
+- Pitch variation.
+- Simple explanation.
+
+C. VOICE QUALITY
+- Observed voice characteristics.
+- Stability.
+- Relevant acoustic observations.
+
+D. SPEECH ANALYSIS
+- Speech clarity.
+- Speaking rate.
+- Pauses.
+- Articulation observations.
+
+E. BREATHING ANALYSIS
+- Breathing-related observations.
+- Pause patterns.
+- Analysis limitations.
+
+F. VOICE STRENGTHS
+- Positive characteristics.
+- Areas where the user performed well.
+
+G. AREAS TO IMPROVE
+- Identified areas for improvement.
+- Simple explanations.
+
+H. PERSONALIZED FEEDBACK
+- Practical voice exercises.
+- Suggestions for improving communication.
+- Actionable next steps.
+
+I. SAFETY AND RELIABILITY
+- Confidence or reliability information when supported.
+- Unavailable sections.
+- Limitations of the recording.
+
+Use simple language and clear visual hierarchy.
+
+Do not display unsupported scores or fabricated medical risk percentages.
+
+IMPORTANT HEALTH SAFETY:
+
+VocalHealth AI is an experimental voice-analysis and wellness-support application, not a medical diagnostic device.
+
+Never claim that voice alone can diagnose a disease or establish a person's medical condition.
+
+If the model identifies potentially concerning observations, communicate them cautiously and recommend professional medical assessment when appropriate.
+
+Clearly distinguish acoustic observations from medical conclusions.
+
+---
+
+## 8. REPORT GENERATION SPEED
+
+The target is to generate and begin displaying the report within 3 seconds after recording finishes.
+
+Optimize the existing pipeline:
+
+- Avoid unnecessary audio conversions.
+- Avoid duplicate processing.
+- Run independent analysis tasks concurrently when safe.
+- Reuse existing model initialization.
+- Reduce unnecessary API calls.
+- Optimize backend response handling.
+- Avoid blocking the mobile UI.
+- Return structured JSON.
+
+IMPORTANT:
+
+Three seconds is a performance target, not permission to fake results.
+
+Measure the actual processing time.
+
+If the analysis takes longer than three seconds, display a smooth loading animation and show the actual report when ready.
+
+Never display an incomplete report as a completed report.
+
+Do not remove safety review to achieve the speed target.
+
+---
+
+## 9. BACKEND AND API INTEGRATION
+
+Inspect the existing backend before making changes.
+
+If FastAPI is already used, preserve it.
+
+Create or improve the required endpoints.
+
+Suggested endpoints:
+
+POST /api/analyze
+
+Accept:
+- Audio file.
+- Recording mode (read or free_speech).
+- Recording duration.
+- Session metadata.
+
+The endpoint must:
+1. Validate the uploaded audio.
+2. Validate recording duration.
+3. Process the audio using the existing pipeline.
+4. Trigger the coordinator and all six agents.
+5. Generate the final report.
+6. Return structured JSON.
+
+GET /api/health
+
+Return:
+- Backend status.
+- Agent initialization status.
+- Model availability.
+- API connectivity status.
+
+GET /api/report/{session_id}
+
+Retrieve the corresponding completed report if report retrieval is required.
+
+Make sure the mobile app uses the correct backend base URL.
+
+Do not hardcode localhost in the production Android app.
+
+Configure the production backend URL through environment configuration.
+
+Add appropriate:
+- Error handling.
+- Upload validation.
+- Request timeouts.
+- Audio format validation.
+- Logging.
+- Temporary audio cleanup.
+- API response validation.
+
+Never expose secrets in logs or frontend responses.
+
+---
+
+## 10. MOBILE APPLICATION AND APK GENERATION
+
+The final deliverable MUST be an Android APK.
+
+First inspect the existing frontend technology.
+
+If an existing React/Vite frontend is present, reuse it and integrate Capacitor to package it as a native Android application.
+
+Do not unnecessarily rewrite a working frontend.
+
+If another suitable mobile framework already exists, preserve it and use its appropriate Android build system.
+
+Requirements:
+
+- Android smartphone compatibility.
+- Native microphone permission handling.
+- Correct audio recording.
+- 30-second automatic recording stop.
+- Audio upload to backend.
+- Smooth mobile animations.
+- Responsive UI.
+- Proper Android status/navigation bar styling.
+- Correct application icon and app name.
+- No desktop-oriented layout.
+- No broken browser-only functionality.
+
+APK BUILD:
+
+1. Configure the Android project.
+2. Configure the application package ID.
+3. Configure microphone permissions.
+4. Configure network permissions where necessary.
+5. Configure production backend URL.
+6. Build the Android application.
+7. Resolve Gradle and dependency errors.
+8. Generate an installable APK.
+9. Test the APK installation and application launch.
+
+Generate a debug APK first for testing.
+
+If the release signing configuration is available, generate a release APK too. Do not invent signing credentials.
+
+Expected output:
+
+android/app/build/outputs/apk/debug/app-debug.apk
+
+Provide the actual APK file path and confirm that it exists.
+
+---
+
+## 11. TESTING AND VERIFICATION
+
+Do not stop after creating the UI.
+
+Test the entire workflow.
+
+TEST 1:
+Open the application and select Read & Speak.
+
+TEST 2:
+Verify the passage is displayed correctly.
+
+TEST 3:
+Record voice for 30 seconds.
+
+TEST 4:
+Verify recording automatically stops.
+
+TEST 5:
+Verify the audio reaches the backend.
+
+TEST 6:
+Verify all six agents are actually invoked through the coordinator.
+
+TEST 7:
+Verify the final JSON report is generated.
+
+TEST 8:
+Verify the report appears correctly in the mobile UI.
+
+TEST 9:
+Repeat the complete process using Speak Freely.
+
+TEST 10:
+Test microphone denial, poor network, backend unavailable, invalid audio and partial agent failures.
+
+TEST 11:
+Verify that the microphone animation and fade-out work properly.
+
+TEST 12:
+Install and launch the generated APK.
+
+Do not use mock reports to claim successful integration.
+
+If any existing agent or service fails, identify the exact failure and fix it rather than hiding it.
+
+---
+
+## 12. FINAL DELIVERABLES
+
+I expect:
+
+1. Fully integrated VocalHealth AI application.
+2. Existing six agents connected to the coordinator.
+3. Functional Read & Speak dashboard.
+4. Functional Speak Freely dashboard.
+5. Exact 30-second recording functionality.
+6. Actual multi-agent voice analysis.
+7. Animated red microphone feedback experience.
+8. Beautiful mobile-first UI.
+9. Complete JSON report integration.
+10. Working Android APK.
+11. Updated project documentation.
+12. Clear instructions for running the backend and frontend.
+
+At completion, provide:
+
+- Files created and modified.
+- Existing agents successfully connected.
+- Backend API endpoints.
+- Frontend/mobile framework used.
+- Actual analysis performance time.
+- Tests passed and failed.
+- APK file location.
+- Any remaining limitations.
+
+FINAL INSTRUCTION:
+
+Work directly inside my existing VocalHealth AI project folder.
+
+Inspect first, plan the integration, then implement it.
+
+Do not simply give me instructions or a prototype.
+
+Actually build the working application, connect the existing agents, test the complete pipeline and generate the Android APK.
+
+Prioritize functional correctness, mobile usability, performance and clean UI.
+
+Do not stop until the APK has been successfully built or a specific external blocker has been identified.
