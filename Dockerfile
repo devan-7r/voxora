@@ -23,7 +23,9 @@ RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/wh
 COPY . .
 COPY --from=frontend-builder /frontend/dist ./frontend/dist
 
-ENV PORT=8000
-EXPOSE 8000
+ENV HF_HUB_OFFLINE=1
+ENV OMP_NUM_THREADS=2
+ENV MALLOC_ARENA_MAX=2
+EXPOSE 8080
 
-CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080}"]

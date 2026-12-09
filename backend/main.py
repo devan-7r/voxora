@@ -79,22 +79,27 @@ def _warmup_dsp() -> None:
     librosa.feature.melspectrogram(y=silence, sr=16000, n_fft=1024, hop_length=256, n_mels=64)
 
 
+async def _background_warmup() -> None:
+    try:
+        logger.info("Warming up Voxora Whisper model in background...")
+        _STARTUP_STATE["whisper_loaded"] = await asyncio.to_thread(preload_whisper_model)
+        _STARTUP_STATE["gemini_client_ready"] = get_genai_client() is not None
+        logger.info(
+            "Voxora ready (whisper=%s, gemini_ready=%s)",
+            _STARTUP_STATE["whisper_loaded"],
+            _STARTUP_STATE["gemini_client_ready"],
+        )
+    except Exception as exc:
+        logger.warning("Background warmup encountered an error: %s", exc)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    logger.info("Warming up VocalHealth AI models and agents...")
-    _STARTUP_STATE["whisper_loaded"] = await asyncio.to_thread(preload_whisper_model)
-    _STARTUP_STATE["quality_model_loaded"] = await asyncio.to_thread(
-        preload_quality_model
-    )
-    await asyncio.to_thread(_warmup_dsp)
     _STARTUP_STATE["gemini_client_ready"] = get_genai_client() is not None
-    logger.info(
-        "VocalHealth AI ready (whisper=%s, quality_cnn=%s, gemini_ready=%s)",
-        _STARTUP_STATE["whisper_loaded"],
-        _STARTUP_STATE["quality_model_loaded"],
-        _STARTUP_STATE["gemini_client_ready"],
-    )
+    warmup_task = asyncio.create_task(_background_warmup())
     yield
+    if not warmup_task.done():
+        warmup_task.cancel()
 
 
 app = FastAPI(
