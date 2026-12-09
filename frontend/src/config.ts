@@ -1,15 +1,11 @@
 import { Capacitor } from "@capacitor/core";
 
 const configuredBaseUrl = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
+const DEFAULT_NATIVE_API_BASE_URL = "https://voxora-production.up.railway.app";
 
 export function getApiBaseUrl(): string {
   if (Capacitor.isNativePlatform()) {
-    if (!configuredBaseUrl) {
-      throw new Error(
-        "Backend API URL is not configured for this mobile build. Rebuild with VITE_API_BASE_URL set to your Voxora server address."
-      );
-    }
-    return configuredBaseUrl;
+    return configuredBaseUrl || DEFAULT_NATIVE_API_BASE_URL;
   }
 
   if (typeof window !== "undefined") {
@@ -33,4 +29,4 @@ export function buildApiUrl(path: string): string {
 }
 
 export const RECORDING_DURATION_SECONDS = 30;
-export const UPLOAD_TIMEOUT_MS = 45000;
+export const UPLOAD_TIMEOUT_MS = 90000;

@@ -1,9 +1,9 @@
 {
     "build_type":  "release",
-    "sha256":  "96e99046304f3e4d7c108232b0109876dbf6f28ede97cfef68c29726af667e2f",
-    "built_at":  "2026-12-09T08:55:31.2305311Z",
-    "version_name":  "1.1",
-    "size_bytes":  980250,
+    "sha256":  "35f9c4dccdff12a592d1570842d5e5a9e678af49cf2eece98876f9057fcaee29",
+    "built_at":  "2026-12-09T13:17:03.6419967Z",
+    "version_name":  "1.2",
+    "size_bytes":  980174,
     "filename":  "Voxora.apk",
-    "version_code":  2
+    "version_code":  3
 }
