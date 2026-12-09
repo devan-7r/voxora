@@ -9,4 +9,3 @@ frontend/node_modules/
 frontend/dist/
 android/.gradle/
 android/**/build/
-dist_apk/

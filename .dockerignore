@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+.env.*
+frontend/node_modules/
+frontend/dist/
+frontend/android/
+android/
+dataset/
+training/
+results/sessions/
